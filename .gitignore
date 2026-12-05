@@ -1,0 +1,33 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local storage (uploaded PDFs, vector indexes, local DBs)
+backend/storage/
+*.db
+*.sqlite3
+
+# Frontend / Node
+node_modules/
+dist/
+build/
+.next/
+
+# Logs & OS / IDE
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
