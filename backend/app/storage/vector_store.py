@@ -1,7 +1,6 @@
 import os
 from dotenv import load_dotenv
 from pathlib import Path
-from huggingface_hub import InferenceClient
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
@@ -11,11 +10,11 @@ load_dotenv(Path(__file__).resolve().parent.parent.parent / ".env")
 
 VECTOR_DB_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "vectordb"
 COLLECTION_NAME = "chatwpdf_chunks"
-
+EMBEDDING_MODEL = os.getenv("GEMINI_EMBEDDING_MODEL")
 
 def _get_embeddings() -> GoogleGenerativeAIEmbeddings:
     return GoogleGenerativeAIEmbeddings(
-        model="gemini-embedding-001",
+        model="",
         google_api_key=os.getenv("GEMINI_API_KEY"),
         # Optional: reduce from 3072 to 768 or 1536 for faster vector search
         output_dimensionality=768,
